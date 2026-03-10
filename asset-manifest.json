@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/mahamilan/static/css/main.0c0f92e8.css",
+    "main.js": "/mahamilan/static/js/main.36fa129e.js",
+    "static/js/453.b2112945.chunk.js": "/mahamilan/static/js/453.b2112945.chunk.js",
+    "index.html": "/mahamilan/index.html",
+    "main.0c0f92e8.css.map": "/mahamilan/static/css/main.0c0f92e8.css.map",
+    "main.36fa129e.js.map": "/mahamilan/static/js/main.36fa129e.js.map",
+    "453.b2112945.chunk.js.map": "/mahamilan/static/js/453.b2112945.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.0c0f92e8.css",
+    "static/js/main.36fa129e.js"
+  ]
+}
