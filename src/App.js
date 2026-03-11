@@ -10,10 +10,10 @@ const PROFILES = [
   { id: 6, name: "Nikhil Salve", age: 28, gender: "Male", religion: "Hindu", caste: "Mahar", community: "SC", city: "Nagpur", district: "Nagpur", education: "B.Tech IT", occupation: "Software Developer", height: "5'9\"", maritalStatus: "Never Married", father: "Prakash Salve (Police)", mother: "Vandana Salve (Nurse)", siblings: "1 Sister", contact: "9867890123", about: "IT professional working in Nagpur. I am an ambitious, fun-loving person who respects all. I enjoy tech, cooking, and travelling with family.", photo: "https://randomuser.me/api/portraits/men/76.jpg" },
   { id: 7, name: "Pooja Gaikwad", age: 25, gender: "Female", religion: "Hindu", caste: "Gaikwad", community: "SC", city: "Satara", district: "Satara", education: "B.Sc Computer Science", occupation: "Data Analyst", height: "5'2\"", maritalStatus: "Never Married", father: "Anil Gaikwad (Govt. Employee)", mother: "Sushma Gaikwad (Homemaker)", siblings: "1 Brother", contact: "9845671230", about: "I work as a data analyst and love technology. I am cheerful, ambitious, and family-focused. Looking for a sincere, educated life partner.", photo: "https://randomuser.me/api/portraits/women/55.jpg" },
   { id: 8, name: "Rohit More", age: 30, gender: "Male", religion: "Hindu", caste: "More", community: "OBC", city: "Thane", district: "Thane", education: "M.Com", occupation: "Business Owner", height: "5'11\"", maritalStatus: "Never Married", father: "Shankar More (Retired)", mother: "Asha More (Homemaker)", siblings: "2 Brothers", contact: "9811234567", about: "I run a small business in Thane. I am responsible, goal-oriented, and value family bonding. Hobbies: reading, gym, social work.", photo: "https://randomuser.me/api/portraits/men/41.jpg" },
+  { id: 9, name: "Satish Shende", age: 30, gender: "Male", religion: "Hindu", caste: "Shende", city: "Pune", district: "Pune", education: "B.E. Petrochemical", occupation: "Petrochemical Engineer", height: "5'9\"", maritalStatus: "Never Married", father: "Dilip Shende (Depot Controller)", mother: "Sangita Shende (Homemaker)", siblings: "Chetan Shende", contact: "0000000100", about: "Very very intelligent.", photo: "./photos/satish-shende.jpg" },
 ];
 
 const DISTRICTS = ["All", "Pune", "Nashik", "Chhatrapati Sambhajinagar", "Solapur", "Kolhapur", "Nagpur", "Satara", "Thane"];
-const COMMUNITIES = ["All", "SC", "OBC", "NT", "SBC", "Open"];
 const GENDERS = ["All", "Male", "Female"];
 const NAV_LINKS = ["Home", "Browse", "Create Profile", "Contact"];
 
@@ -87,7 +87,6 @@ function ProfileCard({ profile, onClick }) {
       <div className="profile-card-img-wrap">
         <img src={profile.photo} alt={profile.name} className="profile-card-img" />
         <span className={`badge ${profile.gender === "Female" ? "badge-female" : "badge-male"}`}>{profile.gender}</span>
-        <span className="badge badge-community">{profile.community}</span>
       </div>
       <div className="profile-card-body">
         <h3 className="profile-card-name">{profile.name}</h3>
@@ -182,7 +181,6 @@ function HomePage({ setPage }) {
 function BrowsePage({ setDetailProfile, setPage }) {
   const [search, setSearch] = useState("");
   const [gender, setGender] = useState("All");
-  const [community, setCommunity] = useState("All");
   const [district, setDistrict] = useState("All");
   const [ageMin, setAgeMin] = useState("");
   const [ageMax, setAgeMax] = useState("");
@@ -190,10 +188,9 @@ function BrowsePage({ setDetailProfile, setPage }) {
   const filtered = PROFILES.filter(p => {
     const matchSearch = p.name.toLowerCase().includes(search.toLowerCase()) || p.occupation.toLowerCase().includes(search.toLowerCase()) || p.caste.toLowerCase().includes(search.toLowerCase());
     const matchGender = gender === "All" || p.gender === gender;
-    const matchCommunity = community === "All" || p.community === community;
     const matchDistrict = district === "All" || p.district === district;
     const matchAge = (!ageMin || p.age >= Number(ageMin)) && (!ageMax || p.age <= Number(ageMax));
-    return matchSearch && matchGender && matchCommunity && matchDistrict && matchAge;
+    return matchSearch && matchGender && matchDistrict && matchAge;
   });
 
   return (
@@ -207,9 +204,6 @@ function BrowsePage({ setDetailProfile, setPage }) {
           <select value={gender} onChange={e => setGender(e.target.value)} className="filter-select">
             {GENDERS.map(g => <option key={g}>{g}</option>)}
           </select>
-          <select value={community} onChange={e => setCommunity(e.target.value)} className="filter-select">
-            {COMMUNITIES.map(c => <option key={c}>{c}</option>)}
-          </select>
           <select value={district} onChange={e => setDistrict(e.target.value)} className="filter-select">
             {DISTRICTS.map(d => <option key={d}>{d}</option>)}
           </select>
@@ -219,7 +213,7 @@ function BrowsePage({ setDetailProfile, setPage }) {
           </div>
         </div>
         <div className="clear-filters-row">
-          <button onClick={() => { setSearch(""); setGender("All"); setCommunity("All"); setDistrict("All"); setAgeMin(""); setAgeMax(""); }} className="clear-filters-btn">Clear Filters</button>
+          <button onClick={() => { setSearch(""); setGender("All"); setDistrict("All"); setAgeMin(""); setAgeMax(""); }} className="clear-filters-btn">Clear Filters</button>
         </div>
       </div>
 
@@ -255,7 +249,6 @@ function ProfileDetailPage({ profile, setPage }) {
               <h2 className="detail-name">{profile.name}</h2>
               <p className="detail-meta">{profile.age} yrs • {profile.height} • {profile.maritalStatus}</p>
               <div className="detail-badges">
-                <span className="badge-inline badge-orange">{profile.community}</span>
                 <span className="badge-inline badge-blue">{profile.gender}</span>
                 <span className="badge-inline badge-green">{profile.caste}</span>
               </div>
@@ -265,7 +258,7 @@ function ProfileDetailPage({ profile, setPage }) {
           <div className="detail-sections">
             <div>
               <h3 className="detail-section-title">Personal Details</h3>
-              {[["Religion", profile.religion], ["Caste", profile.caste], ["Community", profile.community], ["Age", `${profile.age} years`], ["Height", profile.height], ["Marital Status", profile.maritalStatus]].map(([k, v]) => (
+              {[["Religion", profile.religion], ["Caste", profile.caste], ["Age", `${profile.age} years`], ["Height", profile.height], ["Marital Status", profile.maritalStatus]].map(([k, v]) => (
                 <div key={k} className="detail-row">
                   <span className="detail-row-label">{k}</span>
                   <span className="detail-row-value">{v}</span>
@@ -312,19 +305,39 @@ function ProfileDetailPage({ profile, setPage }) {
   );
 }
 
+const REQUIRED_FIELDS = ["name", "age", "gender", "religion", "caste", "district", "education", "occupation", "contact"];
+
+function FormField({ label, field, type = "text", options = null, placeholder = "", form, setForm, errors }) {
+  const isRequired = REQUIRED_FIELDS.includes(field);
+  return (
+    <div className="form-field">
+      <label className="form-label">{label} {isRequired && <span className="required-star">*</span>}</label>
+      {options ? (
+        <select value={form[field]} onChange={e => setForm(prev => ({ ...prev, [field]: e.target.value }))} className={`form-select${errors[field] ? " error" : ""}`}>
+          <option value="">Select {label}</option>
+          {options.map(o => <option key={o}>{o}</option>)}
+        </select>
+      ) : type === "textarea" ? (
+        <textarea value={form[field]} onChange={e => setForm(prev => ({ ...prev, [field]: e.target.value }))} placeholder={placeholder} rows={4} className={`form-textarea${errors[field] ? " error" : ""}`} />
+      ) : (
+        <input type={type} value={form[field]} onChange={e => setForm(prev => ({ ...prev, [field]: e.target.value }))} placeholder={placeholder} className={`form-input${errors[field] ? " error" : ""}`} />
+      )}
+      {errors[field] && <p className="field-error">{errors[field]}</p>}
+    </div>
+  );
+}
+
 function CreateProfilePage() {
-  const [form, setForm] = useState({ name: "", age: "", gender: "", religion: "", caste: "", community: "", city: "", district: "", education: "", occupation: "", height: "", maritalStatus: "", father: "", mother: "", siblings: "", contact: "", about: "" });
+  const [form, setForm] = useState({ name: "", age: "", gender: "", religion: "", caste: "", city: "", district: "", education: "", occupation: "", height: "", maritalStatus: "", father: "", mother: "", siblings: "", contact: "", about: "" });
   const [photo, setPhoto] = useState(null);
   const [preview, setPreview] = useState(null);
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const fileRef = useRef();
 
-  const required = ["name", "age", "gender", "religion", "caste", "community", "district", "education", "occupation", "contact"];
-
   const validate = () => {
     const e = {};
-    required.forEach(f => { if (!form[f]) e[f] = "This field is required"; });
+    REQUIRED_FIELDS.forEach(f => { if (!form[f]) e[f] = "This field is required"; });
     if (form.contact && !/^\d{10}$/.test(form.contact)) e.contact = "Enter a valid 10-digit number";
     if (form.age && (form.age < 18 || form.age > 60)) e.age = "Age must be between 18 and 60";
     return e;
@@ -340,23 +353,6 @@ function CreateProfilePage() {
     setErrors(e);
     if (Object.keys(e).length === 0) setSubmitted(true);
   };
-
-  const F = ({ label, field, type = "text", options = null, placeholder = "" }) => (
-    <div className="form-field">
-      <label className="form-label">{label} {required.includes(field) && <span className="required-star">*</span>}</label>
-      {options ? (
-        <select value={form[field]} onChange={e => setForm({ ...form, [field]: e.target.value })} className={`form-select${errors[field] ? " error" : ""}`}>
-          <option value="">Select {label}</option>
-          {options.map(o => <option key={o}>{o}</option>)}
-        </select>
-      ) : type === "textarea" ? (
-        <textarea value={form[field]} onChange={e => setForm({ ...form, [field]: e.target.value })} placeholder={placeholder} rows={4} className={`form-textarea${errors[field] ? " error" : ""}`} />
-      ) : (
-        <input type={type} value={form[field]} onChange={e => setForm({ ...form, [field]: e.target.value })} placeholder={placeholder} className={`form-input${errors[field] ? " error" : ""}`} />
-      )}
-      {errors[field] && <p className="field-error">{errors[field]}</p>}
-    </div>
-  );
 
   if (submitted) return (
     <div className="success-page">
@@ -389,46 +385,45 @@ function CreateProfilePage() {
       <div className="form-card">
         <h3 className="form-card-title">Personal Information</h3>
         <div className="form-grid">
-          <F label="Full Name" field="name" placeholder="e.g. Priya Kamble" />
-          <F label="Age" field="age" type="number" placeholder="e.g. 25" />
-          <F label="Gender" field="gender" options={["Male", "Female"]} />
-          <F label="Height" field="height" placeholder="e.g. 5'4&quot;" />
-          <F label="Marital Status" field="maritalStatus" options={["Never Married", "Divorced", "Widowed"]} />
-          <F label="Religion" field="religion" options={["Hindu", "Muslim", "Christian", "Buddhist", "Jain", "Other"]} />
-          <F label="Caste" field="caste" placeholder="e.g. Mahar, Matang, Mali..." />
-          <F label="Community" field="community" options={["SC", "OBC", "NT", "SBC", "Open"]} />
+          <FormField label="Full Name" field="name" placeholder="e.g. Priya Kamble" form={form} setForm={setForm} errors={errors} />
+          <FormField label="Age" field="age" type="number" placeholder="e.g. 25" form={form} setForm={setForm} errors={errors} />
+          <FormField label="Gender" field="gender" options={["Male", "Female"]} form={form} setForm={setForm} errors={errors} />
+          <FormField label="Height" field="height" placeholder="e.g. 5'4&quot;" form={form} setForm={setForm} errors={errors} />
+          <FormField label="Marital Status" field="maritalStatus" options={["Never Married", "Divorced", "Widowed"]} form={form} setForm={setForm} errors={errors} />
+          <FormField label="Religion" field="religion" options={["Hindu", "Muslim", "Christian", "Buddhist", "Jain", "Other"]} form={form} setForm={setForm} errors={errors} />
+          <FormField label="Caste" field="caste" placeholder="e.g. Mahar, Matang, Mali..." form={form} setForm={setForm} errors={errors} />
         </div>
       </div>
 
       <div className="form-card">
         <h3 className="form-card-title">Location</h3>
         <div className="form-grid">
-          <F label="City" field="city" placeholder="e.g. Pune" />
-          <F label="District" field="district" options={DISTRICTS.filter(d => d !== "All")} />
+          <FormField label="City" field="city" placeholder="e.g. Pune" form={form} setForm={setForm} errors={errors} />
+          <FormField label="District" field="district" options={DISTRICTS.filter(d => d !== "All")} form={form} setForm={setForm} errors={errors} />
         </div>
       </div>
 
       <div className="form-card">
         <h3 className="form-card-title">Education & Career</h3>
         <div className="form-grid">
-          <F label="Education" field="education" placeholder="e.g. B.E., M.Com, B.Sc..." />
-          <F label="Occupation" field="occupation" placeholder="e.g. Engineer, Teacher..." />
+          <FormField label="Education" field="education" placeholder="e.g. B.E., M.Com, B.Sc..." form={form} setForm={setForm} errors={errors} />
+          <FormField label="Occupation" field="occupation" placeholder="e.g. Engineer, Teacher..." form={form} setForm={setForm} errors={errors} />
         </div>
       </div>
 
       <div className="form-card">
         <h3 className="form-card-title">Family Details</h3>
         <div className="form-grid">
-          <F label="Father's Name & Occupation" field="father" placeholder="e.g. Ramesh Kamble (Farmer)" />
-          <F label="Mother's Name & Occupation" field="mother" placeholder="e.g. Sunita Kamble (Homemaker)" />
-          <F label="Siblings" field="siblings" placeholder="e.g. 1 Brother, 2 Sisters" />
-          <F label="Contact Number" field="contact" type="tel" placeholder="10-digit mobile number" />
+          <FormField label="Father's Name & Occupation" field="father" placeholder="e.g. Ramesh Kamble (Farmer)" form={form} setForm={setForm} errors={errors} />
+          <FormField label="Mother's Name & Occupation" field="mother" placeholder="e.g. Sunita Kamble (Homemaker)" form={form} setForm={setForm} errors={errors} />
+          <FormField label="Siblings" field="siblings" placeholder="e.g. 1 Brother, 2 Sisters" form={form} setForm={setForm} errors={errors} />
+          <FormField label="Contact Number" field="contact" type="tel" placeholder="10-digit mobile number" form={form} setForm={setForm} errors={errors} />
         </div>
       </div>
 
       <div className="form-card">
         <h3 className="form-card-title">About the Candidate</h3>
-        <F label="Write a short introduction" field="about" type="textarea" placeholder="Describe yourself, your interests, and what you're looking for in a partner..." />
+        <FormField label="Write a short introduction" field="about" type="textarea" placeholder="Describe yourself, your interests, and what you're looking for in a partner..." form={form} setForm={setForm} errors={errors} />
       </div>
 
       <button onClick={handleSubmit} className="btn-primary btn-full" style={{ padding: "1rem", fontSize: "1rem" }}>Submit Profile →</button>
